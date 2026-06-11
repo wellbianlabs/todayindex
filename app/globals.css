@@ -35,6 +35,83 @@ body {
   }
 }
 
+/* ── 모션 — 계기·기상 무드 (prefers-reduced-motion 시 하단 규칙이 전부 무효화) ── */
+
+/* 카드 진입: 페이드업 스태거 */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.card-enter {
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* TickScale: 값 라인 좌→우 스윕 + 마커 지연 페이드 (계기 영점→측정) */
+@keyframes tick-sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+.tick-fill {
+  animation: tick-sweep 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  transform-origin: 0 0;
+  transform-box: view-box;
+}
+@keyframes tick-pop {
+  from {
+    opacity: 0;
+  }
+}
+.tick-marker {
+  animation: tick-pop 0.3s ease-out 0.45s both;
+}
+
+/* 날씨 장면: 구름 드리프트 / 태양 맥동 / 폭염 열기 */
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(115vw);
+  }
+}
+.anim-cloud {
+  left: 0;
+  animation: cloud-drift linear infinite;
+}
+@keyframes sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+.anim-sun {
+  animation: sun-pulse 4.5s ease-in-out infinite;
+}
+@keyframes heat-haze {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.anim-heat {
+  animation: heat-haze 3.2s ease-in-out infinite;
+}
+
 /* 키보드 포커스 가시화 (접근성 바닥선) */
 :focus-visible {
   outline: 2px solid #1d5bd6;
@@ -45,5 +122,11 @@ body {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  /* 무한 루프 장면 애니메이션은 완전 정지 (0.01ms 무한 반복 방지) */
+  .anim-cloud,
+  .anim-sun,
+  .anim-heat {
+    animation: none !important;
   }
 }

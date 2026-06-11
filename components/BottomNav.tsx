@@ -16,7 +16,13 @@ export default function BottomNav() {
         {TABS.map(({ href, label, Icon }) => {
           const active = pathname === href;
           return (
-            <Link key={href} href={href} className="flex flex-col items-center justify-center gap-1" aria-current={active ? 'page' : undefined}>
+            <Link
+              key={href}
+              href={href}
+              className="relative flex flex-col items-center justify-center gap-1 transition-transform duration-150 active:scale-95"
+              aria-current={active ? 'page' : undefined}
+            >
+              {active && <span className="absolute top-0 w-8 h-0.5 rounded-full bg-ink" />}
               <Icon size={19} color={active ? TOKENS.ink : TOKENS.slate} strokeWidth={active ? 2.2 : 1.7} />
               <span className="text-[10px] font-mono" style={{ color: active ? TOKENS.ink : TOKENS.slate, fontWeight: active ? 700 : 400 }}>
                 {label}

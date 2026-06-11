@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 오늘지수 마크 — 잉크 네이비 위 미니 눈금 게이지 (시그니처 TickScale 축약) -->
+  <rect width="64" height="64" rx="14" fill="#0F1B2D"/>
+  <line x1="12" y1="42" x2="52" y2="42" stroke="#5B6B7F" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="12" y1="42" x2="41" y2="42" stroke="#D6452B" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="12" y1="33" x2="12" y2="42" stroke="#E3E9EF" stroke-width="2" opacity="0.55"/>
+  <line x1="25" y1="35" x2="25" y2="42" stroke="#E3E9EF" stroke-width="2" opacity="0.45"/>
+  <line x1="38" y1="35" x2="38" y2="42" stroke="#E3E9EF" stroke-width="2" opacity="0.45"/>
+  <line x1="52" y1="33" x2="52" y2="42" stroke="#E3E9EF" stroke-width="2" opacity="0.55"/>
+  <path d="M 41 22 l 5 8 h -10 z" fill="#D6452B"/>
+</svg>

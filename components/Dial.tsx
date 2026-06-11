@@ -1,10 +1,37 @@
+'use client';
 // 시그니처 컴포넌트 — 히어로 원형 다이얼: 40눈금 링 + 등급색 아크 + 중앙 모노 점수.
 // "INDEX / 100" 캡션 유지 (03-DESIGN-SYSTEM.md §시그니처-2). 단순 도넛으로 교체 금지.
+// 점수 변경 시 계기 바늘처럼 카운트업·아크 스윕 (prefers-reduced-motion 시 즉시 표시).
+import { useEffect, useRef, useState } from 'react';
 import { TOKENS } from '@/config/tokens';
 
 export default function Dial({ score, color }: { score: number; color: string }) {
   const r = 52;
   const c = 2 * Math.PI * r;
+  const [disp, setDisp] = useState(0);
+  const prev = useRef(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      prev.current = score;
+      setDisp(score);
+      return;
+    }
+    const from = prev.current;
+    prev.current = score;
+    const t0 = performance.now();
+    const dur = 900;
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3); // easeOutCubic — 계기 바늘 감속
+      setDisp(Math.round(from + (score - from) * e));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [score]);
+
   return (
     <svg viewBox="0 0 130 130" className="w-32 h-32 sm:w-36 sm:h-36 shrink-0" role="img" aria-label={`지수 ${score}점`}>
       {Array.from({ length: 40 }, (_, i) => {
@@ -23,12 +50,13 @@ export default function Dial({ score, color }: { score: number; color: string })
         fill="none"
         stroke={color}
         strokeWidth="7"
-        strokeDasharray={`${(c * score) / 100} ${c}`}
+        strokeDasharray={`${(c * disp) / 100} ${c}`}
         strokeLinecap="round"
         transform="rotate(-90 65 65)"
+        style={{ transition: 'stroke 0.4s ease' }}
       />
-      <text x="65" y="63" textAnchor="middle" fill={TOKENS.ink} style={{ fontFamily: 'var(--font-mono)', fontSize: 31, fontWeight: 700 }}>
-        {score}
+      <text x="65" y="63" textAnchor="middle" fill={TOKENS.ink} style={{ fontFamily: 'var(--font-mono)', fontSize: 31, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+        {disp}
       </text>
       <text x="65" y="83" textAnchor="middle" fill={TOKENS.slate} style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: 1 }}>
         INDEX / 100

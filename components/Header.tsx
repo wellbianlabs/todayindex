@@ -46,7 +46,7 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
-                className="text-xs px-3 py-2 rounded-md font-mono"
+                className="text-xs px-3 py-2 rounded-md font-mono transition-colors duration-200"
                 style={{ background: active ? TOKENS.ink : 'transparent', color: active ? '#fff' : TOKENS.slate }}
               >
                 {label}

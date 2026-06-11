@@ -8,9 +8,23 @@ import Providers from '@/components/Providers';
 const PRETENDARD_CSS = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css';
 const PLEX_MONO_CSS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap';
 
+const DESCRIPTION = '날씨를 생활·소비 언어로 번역한 동 단위 생활지수 57종. 예보는 케이웨더, 공식 지표는 기상청 실시간 기준.';
+
 export const metadata: Metadata = {
   title: `${BRAND.name} — ${BRAND.tagline}`,
-  description: '날씨를 생활·소비 언어로 번역한 동 단위 생활지수 57종. 예보는 케이웨더, 공식 지표는 기상청 실시간 기준.',
+  description: DESCRIPTION,
+  openGraph: {
+    title: `${BRAND.name} — ${BRAND.tagline}`,
+    description: DESCRIPTION,
+    siteName: BRAND.name,
+    locale: 'ko_KR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: `${BRAND.name} — ${BRAND.tagline}`,
+    description: DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {

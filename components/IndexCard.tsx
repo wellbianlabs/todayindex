@@ -1,22 +1,25 @@
 // 지수 카드 — 아이콘 칩 + 이름/검증뱃지/근거 + 모노 점수/등급 + 하단 TickScale.
 // rounded-xl, hairline 보더, 그림자 금지(플랫 계기 무드).
-import { TOKENS } from '@/config/tokens';
+// 마이크로 인터랙션: 호버 시 보더·아이콘이 등급색으로 전이 + 1px 부상, 진입 시 스태거 페이드업.
 import { grade } from '@/lib/indices/grade';
 import { INDEX_ICONS, needsMedicalDisclaimer } from '@/lib/indices/catalog';
 import type { IndexScore } from '@/lib/indices/formulas';
 import TickScale from './TickScale';
 import VerifyBadge from './VerifyBadge';
 
-export default function IndexCard({ ix }: { ix: IndexScore }) {
+export default function IndexCard({ ix, delay = 0 }: { ix: IndexScore; delay?: number }) {
   const g = grade(ix.score);
   const Icon = INDEX_ICONS[ix.id];
   const medical = needsMedicalDisclaimer(ix.id);
 
   return (
-    <div className="rounded-xl p-3.5 bg-surface border border-hairline">
+    <div
+      className="group rounded-xl p-3.5 bg-surface border border-hairline card-enter transition-[border-color,transform] duration-200 hover:border-[var(--g)] hover:-translate-y-px"
+      style={{ '--g': g.color, animationDelay: `${delay}ms` } as React.CSSProperties}
+    >
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-paper border border-hairline">
-          {Icon ? <Icon size={17} color={TOKENS.ink} strokeWidth={1.75} /> : null}
+        <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-paper border border-hairline text-ink group-hover:text-[var(--g)] transition-colors duration-200">
+          {Icon ? <Icon size={17} color="currentColor" strokeWidth={1.75} /> : null}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">

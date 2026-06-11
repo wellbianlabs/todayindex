@@ -21,7 +21,7 @@ export default function TriggerPage() {
   );
 
   return (
-    <section className="rounded-xl p-4 sm:p-5 bg-surface border border-hairline">
+    <section className="rounded-xl p-4 sm:p-5 bg-surface border border-hairline card-enter">
       <Eyebrow>{regionName}</Eyebrow>
       <h3 className="text-sm font-bold mb-1">트리거 보드</h3>
       <p className="text-[11px] mb-4 text-slate">지수 {TRIGGER_THRESHOLD} 이상 발동 대기 — 운영자 승인 시 실행됩니다.</p>
@@ -32,8 +32,12 @@ export default function TriggerPage() {
         </div>
       ) : (
         <div className="space-y-2">
-          {triggers.map((t) => (
-            <div key={t.id} className="rounded-lg p-3 flex items-center gap-3 border border-hairline">
+          {triggers.map((t, i) => (
+            <div
+              key={`${regionName}-${t.id}`}
+              className="rounded-lg p-3 flex items-center gap-3 border border-hairline card-enter transition-colors duration-200 hover:border-amber"
+              style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
+            >
               <span className="text-lg font-bold w-9 shrink-0 font-mono" style={{ color: TOKENS.heat }}>
                 {t.score}
               </span>
