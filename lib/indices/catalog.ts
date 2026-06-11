@@ -19,6 +19,19 @@ export const CATS = [
   '패션', '교통·외출', '문화·데이트', '반려동물', '상권·혼잡',
 ] as const;
 
+/** 카테고리별 파스텔 틴트 — 아이콘 칩 배경/전경 (프렌들리 프리미엄 그래픽 언어) */
+export const CAT_TINT: Record<string, { bg: string; fg: string }> = {
+  '먹거리': { bg: '#FFF1E6', fg: '#F76707' },
+  '레저·스포츠': { bg: '#E6FCF5', fg: '#0CA678' },
+  '생활·가사': { bg: '#E7F5FF', fg: '#1C7ED6' },
+  '건강·뷰티': { bg: '#FFF0F6', fg: '#D6336C' },
+  '패션': { bg: '#F3F0FF', fg: '#7048E8' },
+  '교통·외출': { bg: '#FFF9DB', fg: '#F08C00' },
+  '문화·데이트': { bg: '#EDF2FF', fg: '#4263EB' },
+  '반려동물': { bg: '#F4FCE3', fg: '#66A80F' },
+  '상권·혼잡': { bg: '#E3FAFC', fg: '#0B7285' },
+};
+
 /** 지수 유형 분류 (트리거 타이밍 설계의 골격) */
 export type IndexType = 'live' | 'forecast' | 'reverse' | 'signal';
 

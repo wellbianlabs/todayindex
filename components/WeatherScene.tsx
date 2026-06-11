@@ -57,13 +57,15 @@ export default function WeatherScene({ info }: { info: ConditionInfo }) {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(90deg, rgba(244,247,249,0.96) 0%, rgba(244,247,249,0.86) 34%, rgba(244,247,249,0.5) 66%, rgba(244,247,249,0.12) 100%)',
+            'linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.86) 34%, rgba(255,255,255,0.5) 66%, rgba(255,255,255,0.12) 100%)',
         }}
       />
       <div
         className="absolute inset-0"
-        style={{ background: 'linear-gradient(0deg, rgba(244,247,249,0.9) 0%, rgba(244,247,249,0.35) 30%, transparent 55%)' }}
+        style={{ background: 'linear-gradient(0deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.35) 30%, transparent 55%)' }}
       />
+      {/* 모바일 전용 화이트 베일 — 좁은 화면에서 텍스트가 영상 위에 직접 놓이므로 가독성 보강 */}
+      <div className="absolute inset-0 sm:hidden" style={{ background: 'rgba(255,255,255,0.5)' }} />
     </div>
   );
 }

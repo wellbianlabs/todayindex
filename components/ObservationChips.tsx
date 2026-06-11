@@ -1,4 +1,4 @@
-// 관측값 칩 — 히어로 하단 가로 스크롤. 모노 라벨/값.
+// 관측값 칩 — 히어로 하단 가로 스크롤. 친근한 라운드 필.
 // 공식 지표(기상청 실시간)와 예보 지표(케이웨더)를 작은 점으로 구분 표기한다.
 import { TOKENS } from '@/config/tokens';
 import type { WeatherInput } from '@/lib/indices/formulas';
@@ -21,19 +21,24 @@ const CHIPS: { key: ChipKey; label: string; fmt: (w: WeatherInput) => string }[]
 
 export default function ObservationChips({ input }: { input: WeatherInput }) {
   return (
-    <div className="flex gap-1.5 mt-4 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
+    <div className="flex gap-1.5 mt-5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
       {CHIPS.map(({ key, label, fmt }) => {
         // 공식(기상청) = ink 점 / 예보(케이웨더) = rain 점
         const official = FIELD_SOURCE[key] === 'official';
         return (
-          <div key={key} className="shrink-0 text-[10px] px-2.5 py-1.5 rounded-md bg-white border border-hairline font-mono flex items-center gap-1">
+          <div
+            key={key}
+            className="shrink-0 text-xs px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm shadow-card flex items-center gap-1.5"
+          >
             <span
-              className="w-1 h-1 rounded-full"
+              className="w-1.5 h-1.5 rounded-full"
               style={{ background: official ? TOKENS.ink : TOKENS.rain }}
               title={official ? '기상청 실시간(공식)' : '케이웨더 예보'}
             />
-            <span className="text-slate">{label} </span>
-            <span className="font-bold">{fmt(input)}</span>
+            <span className="text-slate">{label}</span>
+            <span className="font-bold" style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {fmt(input)}
+            </span>
           </div>
         );
       })}

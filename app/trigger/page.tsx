@@ -21,13 +21,13 @@ export default function TriggerPage() {
   );
 
   return (
-    <section className="rounded-xl p-4 sm:p-5 bg-surface border border-hairline card-enter">
+    <section className="rounded-2xl p-5 sm:p-6 bg-surface shadow-card card-enter">
       <Eyebrow>{regionName}</Eyebrow>
-      <h3 className="font-display text-base font-bold tracking-tight mb-1">트리거 보드</h3>
-      <p className="text-[11px] mb-4 text-slate">지수 {TRIGGER_THRESHOLD} 이상 발동 대기 — 운영자 승인 시 실행됩니다.</p>
+      <h3 className="text-[17px] font-bold tracking-tight mb-1">트리거 보드</h3>
+      <p className="text-[13px] mb-4 text-slate">지수 {TRIGGER_THRESHOLD} 이상 발동 대기 — 운영자 승인 시 실행됩니다.</p>
 
       {triggers.length === 0 ? (
-        <div className="text-xs py-10 text-center font-mono text-slate">
+        <div className="text-[13px] py-12 text-center text-slate">
           발동 조건을 충족한 지수가 없습니다. 지역을 변경해 확인해 보세요.
         </div>
       ) : (
@@ -35,22 +35,25 @@ export default function TriggerPage() {
           {triggers.map((t, i) => (
             <div
               key={`${regionName}-${t.id}`}
-              className="rounded-lg p-3 flex items-center gap-3 border border-hairline card-enter transition-colors duration-200 hover:border-amber"
+              className="rounded-xl p-3.5 flex items-center gap-3.5 bg-paper card-enter transition-[box-shadow,transform] duration-200 hover:shadow-card"
               style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
             >
-              <span className="font-display font-black text-xl w-10 shrink-0" style={{ color: TOKENS.heat, fontVariantNumeric: 'tabular-nums' }}>
+              <span
+                className="font-extrabold text-xl w-10 shrink-0 tracking-tight"
+                style={{ color: TOKENS.heat, fontVariantNumeric: 'tabular-nums' }}
+              >
                 {t.score}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] font-bold truncate">
+                <div className="text-[14px] font-bold truncate">
                   {t.name}
-                  <span className="font-normal text-[10px] ml-1.5 font-mono text-slate">{t.cat}</span>
+                  <span className="font-medium text-[11px] ml-1.5 text-slate">{t.cat}</span>
                 </div>
-                <div className="text-[11px] truncate text-slate">{t.action}</div>
+                <div className="text-xs truncate text-slate mt-0.5">{t.action}</div>
               </div>
               <span
-                className="text-[10px] px-2 py-1 rounded-md shrink-0 font-mono"
-                style={{ background: '#FFF4E2', color: TOKENS.amber }}
+                className="text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0"
+                style={{ background: '#FFF4E6', color: TOKENS.amber }}
               >
                 승인 대기
               </span>

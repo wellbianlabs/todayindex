@@ -15,13 +15,15 @@ export default function ConditionBadge({ info }: { info: ConditionInfo }) {
   const { Icon, color } = META[info.condition];
   return (
     <div
-      className="inline-flex items-center gap-1.5 text-[10px] px-2.5 py-1.5 rounded-md font-mono bg-white/85 border border-hairline backdrop-blur-sm"
+      className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-white/90 shadow-card backdrop-blur-sm"
       style={{ color }}
     >
-      <Icon size={13} strokeWidth={2} />
-      <span className="font-bold tracking-wide">{info.labelEn}</span>
-      {/* 모바일은 아이콘+영문만 — 히어로 아이브로우와의 겹침 방지 */}
-      <span className="hidden sm:inline text-slate">{info.label} 국면</span>
+      <Icon size={14} strokeWidth={2.2} />
+      {/* 모바일은 아이콘+국면명만 컴팩트하게 */}
+      <span>{info.label}</span>
+      <span className="hidden sm:inline font-mono text-[9px] text-slate" style={{ letterSpacing: 1.2 }}>
+        {info.labelEn}
+      </span>
     </div>
   );
 }

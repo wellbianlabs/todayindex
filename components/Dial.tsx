@@ -55,8 +55,8 @@ export default function Dial({ score, color }: { score: number; color: string })
         transform="rotate(-90 65 65)"
         style={{ transition: 'stroke 0.4s ease' }}
       />
-      {/* 점수 숫자 — 클래식 기압계의 세리프 숫자 언어 (디스플레이 서체) */}
-      <text x="65" y="64" textAnchor="middle" fill={TOKENS.ink} style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 900, fontVariantNumeric: 'tabular-nums' }}>
+      {/* 점수 숫자 — 볼드 산세리프 (프렌들리 프리미엄) */}
+      <text x="65" y="64" textAnchor="middle" fill={TOKENS.ink} style={{ fontFamily: 'var(--font-sans)', fontSize: 33, fontWeight: 800, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
         {disp}
       </text>
       <text x="65" y="84" textAnchor="middle" fill={TOKENS.slate} style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: 1.6 }}>

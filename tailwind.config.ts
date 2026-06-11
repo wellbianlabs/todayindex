@@ -11,21 +11,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: '#F4F7F9',
+        paper: '#F8F9FA',
         surface: '#FFFFFF',
-        ink: '#0F1B2D',
-        slate: '#5B6B7F',
-        hairline: '#E3E9EF',
-        rain: '#1D5BD6',
-        heat: '#D6452B',
-        green: '#15705B',
-        amber: '#B26A00',
+        ink: '#212124',
+        slate: '#868E96',
+        hairline: '#E9ECEF',
+        rain: '#3182F6',
+        heat: '#FF6F0F',
+        green: '#12B886',
+        amber: '#F76707',
       },
       fontFamily: {
-        // Pretendard / IBM Plex Mono / Noto Serif KR — app/layout.tsx 에서 CDN 로드, CSS 변수로 주입
-        sans: ['var(--font-sans)', 'Apple SD Gothic Neo', 'Noto Sans KR', 'system-ui', 'sans-serif'],
+        // Wanted Sans Variable(본문·디스플레이) / IBM Plex Mono(계기 라벨) — layout.tsx CDN 로드
+        sans: ['var(--font-sans)', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'SFMono-Regular', 'ui-monospace', 'Consolas', 'monospace'],
-        display: ['var(--font-display)', 'Noto Serif KR', 'Georgia', 'serif'],
+        display: ['var(--font-sans)', 'Pretendard', 'Apple SD Gothic Neo', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        // 당근풍 소프트 섀도 — 카드 기본/호버
+        card: '0 1px 3px rgba(33, 33, 36, 0.04), 0 1px 2px rgba(33, 33, 36, 0.03)',
+        lift: '0 6px 16px rgba(33, 33, 36, 0.08), 0 2px 4px rgba(33, 33, 36, 0.04)',
       },
     },
   },

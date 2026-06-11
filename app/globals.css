@@ -4,20 +4,22 @@
 
 :root {
   /* 폰트 변수는 layout.tsx 의 CDN 링크가 정의하는 실제 패밀리로 채워진다 */
-  --font-sans: 'Pretendard';
+  --font-sans: 'Wanted Sans Variable';
   --font-mono: 'IBM Plex Mono';
-  --font-display: 'Noto Serif KR';
 }
 
 html,
 body {
-  background: #f4f7f9; /* paper */
-  color: #0f1b2d; /* ink */
+  background: #f8f9fa; /* paper */
+  color: #212124; /* ink */
 }
 
 body {
-  font-family: var(--font-sans), 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  font-family: var(--font-sans), 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  /* 한국어 친화 줄바꿈 — 단어 단위 유지 */
+  word-break: keep-all;
+  letter-spacing: -0.01em;
 }
 
 /* 모든 점수·관측값·뱃지·아이브로우는 모노 + tabular-nums (03-DESIGN-SYSTEM.md) */
@@ -75,7 +77,7 @@ body {
 
 /* 키보드 포커스 가시화 (접근성 바닥선) */
 :focus-visible {
-  outline: 2px solid #1d5bd6;
+  outline: 2px solid #3182f6;
   outline-offset: 2px;
 }
 

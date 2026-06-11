@@ -25,8 +25,8 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 히어로 — 실사 날씨 영상 위 에디토리얼 타이포그래피 */}
-      <section className="relative rounded-2xl mb-6 border border-hairline overflow-hidden bg-surface">
+      {/* 히어로 — 실사 날씨 영상 위 친근한 볼드 타이포그래피 */}
+      <section className="relative rounded-3xl mb-6 overflow-hidden bg-surface shadow-card">
         <WeatherScene info={condition} />
         <div className="absolute top-4 right-4 z-10">
           <ConditionBadge info={condition} />
@@ -36,18 +36,18 @@ export default function HomePage() {
             <Dial score={top.score} color={tg.color} />
             <div className="min-w-0">
               <Eyebrow>{regionName} · 오늘의 최고 지수</Eyebrow>
-              <div className="flex items-baseline gap-3 flex-wrap mt-1">
-                <h1 className="font-display font-black text-[28px] leading-tight sm:text-5xl tracking-tight">
-                  {top.name}
-                </h1>
+              <div className="flex items-center gap-2.5 flex-wrap mt-1">
+                <h1 className="font-extrabold text-[27px] leading-tight sm:text-5xl tracking-tight">{top.name}</h1>
                 <span
-                  className="text-[11px] font-bold px-2.5 py-0.5 rounded-full font-mono bg-white/80 backdrop-blur-sm"
-                  style={{ color: tg.color, border: `1px solid ${tg.color}` }}
+                  className="text-xs font-bold px-3 py-1 rounded-full text-white"
+                  style={{ background: tg.color }}
                 >
                   {tg.label}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm mt-2 sm:mt-3 leading-relaxed text-slate max-w-md">{top.basis}</p>
+              <p className="text-[13px] sm:text-[15px] mt-2 sm:mt-3 leading-relaxed text-slate max-w-md">
+                {top.basis}
+              </p>
             </div>
           </div>
           <ObservationChips input={bundle.input} />
@@ -64,7 +64,7 @@ export default function HomePage() {
       </div>
 
       {indices.length === 0 && (
-        <div className="text-xs py-10 text-center font-mono text-slate">해당 카테고리의 지수가 없습니다.</div>
+        <div className="text-[13px] py-12 text-center text-slate">해당 카테고리의 지수가 없습니다.</div>
       )}
     </>
   );
