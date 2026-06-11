@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 폰트 변수는 layout.tsx 의 CDN 링크가 정의하는 실제 패밀리로 채워진다 */
+  --font-sans: 'Pretendard';
+  --font-mono: 'IBM Plex Mono';
+}
+
+html,
+body {
+  background: #f4f7f9; /* paper */
+  color: #0f1b2d; /* ink */
+}
+
+body {
+  font-family: var(--font-sans), 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 모든 점수·관측값·뱃지·아이브로우는 모노 + tabular-nums (03-DESIGN-SYSTEM.md) */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer utilities {
+  /* 가로 스크롤 칩의 스크롤바 숨김 */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 키보드 포커스 가시화 (접근성 바닥선) */
+:focus-visible {
+  outline: 2px solid #1d5bd6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
