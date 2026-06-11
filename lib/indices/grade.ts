@@ -8,13 +8,13 @@ export interface GradeInfo {
   color: string;
 }
 
-/** 점수 → 5등급. 등급 색 매핑: 폭발=heat, 좋음=green, 보통/아쉬움=slate, 포기=rain. */
+/** 점수 → 5등급. 등급 색 매핑: 폭발=heat(오렌지), 좋음=green, 보통/아쉬움=slate, 포기=bad(레드). */
 export function grade(score: number): GradeInfo {
   if (score >= 85) return { label: '폭발', color: TOKENS.heat };
   if (score >= 70) return { label: '좋음', color: TOKENS.green };
   if (score >= 50) return { label: '보통', color: TOKENS.slate };
   if (score >= 30) return { label: '아쉬움', color: TOKENS.slate };
-  return { label: '포기', color: TOKENS.rain };
+  return { label: '포기', color: TOKENS.bad };
 }
 
 export interface VerifyInfo {

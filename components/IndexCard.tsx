@@ -14,13 +14,13 @@ export default function IndexCard({ ix, delay = 0 }: { ix: IndexScore; delay?: n
 
   return (
     <div
-      className="rounded-2xl p-4 bg-surface shadow-card card-enter transition-[box-shadow,transform] duration-200 hover:shadow-lift hover:-translate-y-0.5"
+      className="rounded-2xl p-4 bg-surface border border-hairline card-enter transition-[box-shadow,transform,border-color] duration-200 hover:shadow-lift hover:-translate-y-0.5"
       style={{ animationDelay: `${delay}ms` }}
     >
       <div className="flex items-center gap-3.5">
-        {/* 카테고리 틴트 아이콘 칩 — 프렌들리 그래픽 시그니처 */}
+        {/* 카테고리 틴트 아이콘 서클 — 프렌들리 그래픽 시그니처 */}
         <div
-          className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+          className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
           style={{ background: tint.bg, color: tint.fg }}
         >
           {Icon ? <Icon size={20} color="currentColor" strokeWidth={1.9} /> : null}

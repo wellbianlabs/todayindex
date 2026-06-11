@@ -11,15 +11,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: '#F8F9FA',
+        paper: '#F2F3FB',
         surface: '#FFFFFF',
-        ink: '#1A1C20',
-        slate: '#4E5968',
-        hairline: '#E9ECEF',
-        rain: '#3182F6',
-        heat: '#FF6F0F',
-        green: '#12B886',
-        amber: '#F76707',
+        ink: '#181A2A',
+        slate: '#5D6379',
+        hairline: '#E8EAF3',
+        primary: '#4F46E5',
+        rain: '#3B82F6',
+        heat: '#F97316',
+        green: '#16B364',
+        bad: '#EF4444',
+        amber: '#F08C00',
+        navy: '#16172B',
       },
       fontFamily: {
         // Wanted Sans Variable(본문·디스플레이) / IBM Plex Mono(계기 라벨) — layout.tsx CDN 로드

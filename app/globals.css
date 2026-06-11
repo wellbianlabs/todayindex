@@ -10,8 +10,8 @@
 
 html,
 body {
-  background: #f8f9fa; /* paper */
-  color: #1a1c20; /* ink */
+  background: #f2f3fb; /* paper — 라벤더 틴트 */
+  color: #181a2a; /* ink */
 }
 
 body {
@@ -39,6 +39,20 @@ body {
 }
 
 /* ── 모션 — 계기·기상 무드 (prefers-reduced-motion 시 하단 규칙이 전부 무효화) ── */
+
+/* 히어로 글래스 카드 플로팅 */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tilt, 0deg));
+  }
+}
+.glass-float {
+  animation: float-y 5.5s ease-in-out infinite;
+}
 
 /* 카드 진입: 페이드업 스태거 */
 @keyframes fade-up {

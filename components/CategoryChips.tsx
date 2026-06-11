@@ -17,9 +17,9 @@ export default function CategoryChips({ value, onChange }: { value: string; onCh
             onClick={() => onChange(c)}
             className="shrink-0 text-sm font-bold px-4 py-2 rounded-full transition-colors duration-200"
             style={{
-              background: active ? TOKENS.ink : TOKENS.surface,
+              background: active ? TOKENS.primary : TOKENS.paper,
               color: active ? '#fff' : TOKENS.slate,
-              border: `1px solid ${active ? TOKENS.ink : TOKENS.hairline}`,
+              border: `1px solid ${active ? TOKENS.primary : TOKENS.hairline}`,
             }}
           >
             {c}
