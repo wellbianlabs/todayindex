@@ -52,20 +52,16 @@ export default function WeatherScene({ info }: { info: ConditionInfo }) {
           onCanPlay={() => setReady(true)}
         />
       )}
-      {/* 가독성 오버레이 — 좌측 페이퍼 워시 → 우측으로 영상이 드러나는 에디토리얼 그라데이션 */}
+      {/* 가독성 베일 — 영상이 배너 전체에 보이도록 균형 잡힌 옅은 워시 (좌측 텍스트 영역만 약간 강화) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.86) 34%, rgba(255,255,255,0.5) 66%, rgba(255,255,255,0.12) 100%)',
+            'linear-gradient(90deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.6) 42%, rgba(255,255,255,0.38) 72%, rgba(255,255,255,0.3) 100%)',
         }}
       />
-      <div
-        className="absolute inset-0"
-        style={{ background: 'linear-gradient(0deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.35) 30%, transparent 55%)' }}
-      />
-      {/* 모바일 전용 화이트 베일 — 좁은 화면에서 텍스트가 영상 위에 직접 놓이므로 가독성 보강 */}
-      <div className="absolute inset-0 sm:hidden" style={{ background: 'rgba(255,255,255,0.5)' }} />
+      {/* 모바일 전용 보강 베일 — 좁은 화면에서 텍스트가 영상 위에 직접 놓이므로 */}
+      <div className="absolute inset-0 sm:hidden" style={{ background: 'rgba(255,255,255,0.35)' }} />
     </div>
   );
 }

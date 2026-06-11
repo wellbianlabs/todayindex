@@ -20,6 +20,8 @@ body {
   /* 한국어 친화 줄바꿈 — 단어 단위 유지 */
   word-break: keep-all;
   letter-spacing: -0.01em;
+  /* 장식 요소로 인한 가로 스크롤 방지 */
+  overflow-x: clip;
 }
 
 /* 모든 점수·관측값·뱃지·아이브로우는 모노 + tabular-nums (03-DESIGN-SYSTEM.md) */

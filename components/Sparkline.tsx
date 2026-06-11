@@ -30,7 +30,8 @@ export default function Sparkline({ id, score, color }: { id: string; score: num
   const W = 100;
   const H = 26;
   const step = W / (pts.length - 1);
-  const y = (v: number) => H - 3 - ((v - 0) / 100) * (H - 6);
+  // 상하 5px 헤드룸 — 고점(98)에서도 곡선·점이 잘리지 않게
+  const y = (v: number) => H - 5 - ((v - 0) / 100) * (H - 10);
   const d = pts.map((v, i) => `${i === 0 ? 'M' : 'L'} ${(i * step).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
 
   return (
