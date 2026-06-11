@@ -13,8 +13,8 @@ const config: Config = {
       colors: {
         paper: '#F8F9FA',
         surface: '#FFFFFF',
-        ink: '#212124',
-        slate: '#868E96',
+        ink: '#1A1C20',
+        slate: '#4E5968',
         hairline: '#E9ECEF',
         rain: '#3182F6',
         heat: '#FF6F0F',

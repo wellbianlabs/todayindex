@@ -9,11 +9,11 @@ export default function HeatCurveChart() {
     <ResponsiveContainer width="100%" height={220}>
       <LineChart data={HEAT_CURVE} margin={{ right: 8 }}>
         <CartesianGrid stroke={TOKENS.hairline} strokeDasharray="3 3" />
-        <XAxis dataKey="temp" unit="°" tick={{ fontSize: 10, fontFamily: 'var(--font-mono)' }} stroke={TOKENS.slate} />
-        <YAxis tick={{ fontSize: 10, fontFamily: 'var(--font-mono)' }} stroke={TOKENS.slate} width={28} />
+        <XAxis dataKey="temp" unit="°" tick={{ fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-sans)', fill: TOKENS.slate }} stroke={TOKENS.slate} />
+        <YAxis tick={{ fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-sans)', fill: TOKENS.slate }} stroke={TOKENS.slate} width={30} />
         <Tooltip formatter={(v: number) => [v, '수요 지수']} labelFormatter={(l) => `${l}°C`} />
-        <ReferenceLine x={31} stroke={TOKENS.heat} strokeDasharray="4 4" label={{ value: '임계', fontSize: 10, fill: TOKENS.heat }} />
-        <Line type="monotone" dataKey="demand" stroke={TOKENS.heat} strokeWidth={2} dot={false} />
+        <ReferenceLine x={31} stroke={TOKENS.heat} strokeDasharray="4 4" label={{ value: '임계', fontSize: 11, fontWeight: 700, fill: TOKENS.heat }} />
+        <Line type="monotone" dataKey="demand" stroke={TOKENS.heat} strokeWidth={2.5} dot={false} />
       </LineChart>
     </ResponsiveContainer>
   );

@@ -19,7 +19,7 @@ export default function Header() {
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
         <Link href="/" className="flex items-center gap-2 min-w-0">
-          <span className="text-[21px] font-extrabold tracking-tight">
+          <span className="text-[22px] font-black tracking-tight">
             {BRAND.name}
             <span aria-hidden style={{ color: TOKENS.heat }}>
               .
@@ -35,7 +35,7 @@ export default function Header() {
             value={regionName}
             onChange={(e) => setRegion(e.target.value)}
             aria-label="지역 선택"
-            className="appearance-none text-[13px] font-semibold pl-3.5 pr-8 py-2 rounded-full bg-paper border border-hairline"
+            className="appearance-none text-sm font-bold pl-3.5 pr-8 py-2 rounded-full bg-paper border border-hairline"
           >
             {regions.map((r) => (
               <option key={r}>{r}</option>
@@ -51,7 +51,7 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
-                className="text-[13px] font-semibold px-3.5 py-2 rounded-full transition-colors duration-200"
+                className="text-sm font-bold px-3.5 py-2 rounded-full transition-colors duration-200"
                 style={{ background: active ? TOKENS.ink : 'transparent', color: active ? '#fff' : TOKENS.slate }}
               >
                 {label}

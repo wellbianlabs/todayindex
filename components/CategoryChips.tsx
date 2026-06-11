@@ -15,10 +15,10 @@ export default function CategoryChips({ value, onChange }: { value: string; onCh
             role="tab"
             aria-selected={active}
             onClick={() => onChange(c)}
-            className="shrink-0 text-[13px] font-semibold px-4 py-2 rounded-full transition-colors duration-200"
+            className="shrink-0 text-sm font-bold px-4 py-2 rounded-full transition-colors duration-200"
             style={{
               background: active ? TOKENS.ink : TOKENS.surface,
-              color: active ? '#fff' : '#495057',
+              color: active ? '#fff' : TOKENS.slate,
               border: `1px solid ${active ? TOKENS.ink : TOKENS.hairline}`,
             }}
           >

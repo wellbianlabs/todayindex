@@ -7,7 +7,7 @@ export default function VerifyBadge({ verify }: { verify: VerifyGrade }) {
   const v = VERIFY[verify];
   return (
     <span
-      className="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+      className="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0"
       style={{ background: v.bg, color: v.fg }}
     >
       {v.label}

@@ -23,7 +23,7 @@ export default function BottomNav() {
               aria-current={active ? 'page' : undefined}
             >
               <Icon size={21} color={active ? TOKENS.ink : TOKENS.slate} strokeWidth={active ? 2.3 : 1.8} />
-              <span className="text-[11px] font-semibold" style={{ color: active ? TOKENS.ink : TOKENS.slate }}>
+              <span className="text-xs font-bold" style={{ color: active ? TOKENS.ink : TOKENS.slate }}>
                 {label}
               </span>
             </Link>

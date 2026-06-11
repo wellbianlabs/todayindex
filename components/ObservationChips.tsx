@@ -28,15 +28,15 @@ export default function ObservationChips({ input }: { input: WeatherInput }) {
         return (
           <div
             key={key}
-            className="shrink-0 text-xs px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm shadow-card flex items-center gap-1.5"
+            className="shrink-0 text-[13px] px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-sm shadow-card flex items-center gap-1.5"
           >
             <span
               className="w-1.5 h-1.5 rounded-full"
               style={{ background: official ? TOKENS.ink : TOKENS.rain }}
               title={official ? '기상청 실시간(공식)' : '케이웨더 예보'}
             />
-            <span className="text-slate">{label}</span>
-            <span className="font-bold" style={{ fontVariantNumeric: 'tabular-nums' }}>
+            <span className="font-medium text-slate">{label}</span>
+            <span className="font-extrabold" style={{ fontVariantNumeric: 'tabular-nums' }}>
               {fmt(input)}
             </span>
           </div>

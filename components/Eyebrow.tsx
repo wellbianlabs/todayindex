@@ -3,7 +3,7 @@ import { TOKENS } from '@/config/tokens';
 
 export default function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-1.5 text-[12px] font-semibold mb-1 text-slate">
+    <div className="flex items-center gap-1.5 text-[13px] font-bold mb-1 text-slate">
       <span aria-hidden className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: TOKENS.heat }} />
       {children}
     </div>

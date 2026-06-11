@@ -8,8 +8,8 @@ export default function RainUpliftChart() {
   return (
     <ResponsiveContainer width="100%" height={220}>
       <BarChart data={RAIN_UPLIFT} layout="vertical" margin={{ left: 18, right: 8 }}>
-        <XAxis type="number" tick={{ fontSize: 10, fontFamily: 'var(--font-mono)' }} stroke={TOKENS.slate} />
-        <YAxis type="category" dataKey="name" width={92} tick={{ fontSize: 10 }} stroke={TOKENS.slate} />
+        <XAxis type="number" tick={{ fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-sans)', fill: TOKENS.slate }} stroke={TOKENS.slate} />
+        <YAxis type="category" dataKey="name" width={96} tick={{ fontSize: 12, fontWeight: 600, fill: TOKENS.ink }} stroke={TOKENS.slate} />
         <Tooltip formatter={(v: number) => [`+${v}%`, '증가율']} />
         <Bar dataKey="v" radius={[0, 3, 3, 0]}>
           {RAIN_UPLIFT.map((_, i) => (

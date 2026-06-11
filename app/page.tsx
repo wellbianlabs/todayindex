@@ -34,18 +34,19 @@ export default function HomePage() {
         <div className="relative z-10 px-5 py-7 sm:px-10 sm:py-12">
           <div className="flex items-center gap-5 sm:gap-10">
             <Dial score={top.score} color={tg.color} />
-            <div className="min-w-0">
+            {/* 모바일 우측 패딩 — 국면 배지와의 겹침 방지 */}
+            <div className="min-w-0 pr-10 sm:pr-0">
               <Eyebrow>{regionName} · 오늘의 최고 지수</Eyebrow>
               <div className="flex items-center gap-2.5 flex-wrap mt-1">
-                <h1 className="font-extrabold text-[27px] leading-tight sm:text-5xl tracking-tight">{top.name}</h1>
+                <h1 className="font-black text-[30px] leading-tight sm:text-[52px] tracking-tight">{top.name}</h1>
                 <span
-                  className="text-xs font-bold px-3 py-1 rounded-full text-white"
+                  className="text-[13px] font-extrabold px-3.5 py-1 rounded-full text-white"
                   style={{ background: tg.color }}
                 >
                   {tg.label}
                 </span>
               </div>
-              <p className="text-[13px] sm:text-[15px] mt-2 sm:mt-3 leading-relaxed text-slate max-w-md">
+              <p className="text-sm sm:text-base font-medium mt-2 sm:mt-3 leading-relaxed text-slate max-w-md">
                 {top.basis}
               </p>
             </div>

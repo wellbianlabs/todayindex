@@ -23,8 +23,8 @@ export default function TriggerPage() {
   return (
     <section className="rounded-2xl p-5 sm:p-6 bg-surface shadow-card card-enter">
       <Eyebrow>{regionName}</Eyebrow>
-      <h3 className="text-[17px] font-bold tracking-tight mb-1">트리거 보드</h3>
-      <p className="text-[13px] mb-4 text-slate">지수 {TRIGGER_THRESHOLD} 이상 발동 대기 — 운영자 승인 시 실행됩니다.</p>
+      <h3 className="text-lg font-extrabold tracking-tight mb-1">트리거 보드</h3>
+      <p className="text-sm font-medium mb-4 text-slate">지수 {TRIGGER_THRESHOLD} 이상 발동 대기 — 운영자 승인 시 실행됩니다.</p>
 
       {triggers.length === 0 ? (
         <div className="text-[13px] py-12 text-center text-slate">
@@ -45,11 +45,11 @@ export default function TriggerPage() {
                 {t.score}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-[14px] font-bold truncate">
+                <div className="text-[15px] font-extrabold truncate">
                   {t.name}
                   <span className="font-medium text-[11px] ml-1.5 text-slate">{t.cat}</span>
                 </div>
-                <div className="text-xs truncate text-slate mt-0.5">{t.action}</div>
+                <div className="text-[13px] font-medium truncate text-slate mt-0.5">{t.action}</div>
               </div>
               <span
                 className="text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0"

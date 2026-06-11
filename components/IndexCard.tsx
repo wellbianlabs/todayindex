@@ -27,19 +27,19 @@ export default function IndexCard({ ix, delay = 0 }: { ix: IndexScore; delay?: n
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-[15px] font-bold truncate tracking-tight">{ix.name}</span>
+            <span className="text-base font-extrabold truncate tracking-tight">{ix.name}</span>
             <VerifyBadge verify={ix.verify} />
           </div>
-          <div className="text-xs truncate text-slate mt-0.5">{ix.basis}</div>
+          <div className="text-[13px] font-medium truncate text-slate mt-0.5">{ix.basis}</div>
         </div>
         <div className="text-right shrink-0">
           <span
-            className="font-extrabold text-[26px] leading-none tracking-tight"
+            className="font-black text-3xl leading-none tracking-tight"
             style={{ color: g.color, fontVariantNumeric: 'tabular-nums' }}
           >
             {ix.score}
           </span>
-          <div className="text-[11px] font-bold mt-0.5" style={{ color: g.color }}>
+          <div className="text-xs font-extrabold mt-1" style={{ color: g.color }}>
             {g.label}
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function IndexCard({ ix, delay = 0 }: { ix: IndexScore; delay?: n
         <TickScale score={ix.score} color={g.color} />
       </div>
       {/* 건강 시그널 지수 면책 — 절대 규칙(CLAUDE.md §4-b): 제거 금지 */}
-      {medical && <div className="mt-2 text-[10px] text-slate">※ 의학적 판단이 아닙니다</div>}
+      {medical && <div className="mt-2 text-[11px] font-medium text-slate">※ 의학적 판단이 아닙니다</div>}
     </div>
   );
 }
