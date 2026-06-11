@@ -33,7 +33,7 @@ export default function Dial({ score, color }: { score: number; color: string })
   }, [score]);
 
   return (
-    <svg viewBox="0 0 130 130" className="w-32 h-32 sm:w-36 sm:h-36 shrink-0" role="img" aria-label={`지수 ${score}점`}>
+    <svg viewBox="0 0 130 130" className="w-32 h-32 sm:w-44 sm:h-44 shrink-0" role="img" aria-label={`지수 ${score}점`}>
       {Array.from({ length: 40 }, (_, i) => {
         const a = (i / 40) * Math.PI * 2 - Math.PI / 2;
         const x1 = 65 + Math.cos(a) * 62;
@@ -55,10 +55,11 @@ export default function Dial({ score, color }: { score: number; color: string })
         transform="rotate(-90 65 65)"
         style={{ transition: 'stroke 0.4s ease' }}
       />
-      <text x="65" y="63" textAnchor="middle" fill={TOKENS.ink} style={{ fontFamily: 'var(--font-mono)', fontSize: 31, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+      {/* 점수 숫자 — 클래식 기압계의 세리프 숫자 언어 (디스플레이 서체) */}
+      <text x="65" y="64" textAnchor="middle" fill={TOKENS.ink} style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 900, fontVariantNumeric: 'tabular-nums' }}>
         {disp}
       </text>
-      <text x="65" y="83" textAnchor="middle" fill={TOKENS.slate} style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: 1 }}>
+      <text x="65" y="84" textAnchor="middle" fill={TOKENS.slate} style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: 1.6 }}>
         INDEX / 100
       </text>
     </svg>

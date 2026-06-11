@@ -22,9 +22,10 @@ const config: Config = {
         amber: '#B26A00',
       },
       fontFamily: {
-        // Pretendard / IBM Plex Mono — app/layout.tsx 에서 CDN 로드, CSS 변수로 주입
+        // Pretendard / IBM Plex Mono / Noto Serif KR — app/layout.tsx 에서 CDN 로드, CSS 변수로 주입
         sans: ['var(--font-sans)', 'Apple SD Gothic Neo', 'Noto Sans KR', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'SFMono-Regular', 'ui-monospace', 'Consolas', 'monospace'],
+        display: ['var(--font-display)', 'Noto Serif KR', 'Georgia', 'serif'],
       },
     },
   },

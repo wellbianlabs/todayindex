@@ -50,6 +50,11 @@ config/tokens.ts        디자인 토큰
 docs/                   핸드오프 문서(00~05) + reference/prototype-v0.5.jsx
 ```
 
+## 에셋
+
+- 히어로 날씨 영상(`public/videos/*.mp4`): [Mixkit](https://mixkit.co/license/#videoFree) 무료 라이선스(상업 사용 가능, 저작자 표기 불요) — 국면별(rain/snow/heat/cloudy/clear) 360p 루프, 자가 호스팅.
+- 서체: Pretendard(OFL) · IBM Plex Mono(OFL) · Noto Serif KR(OFL) — CDN 로드.
+
 ## 절대 규칙 (CLAUDE.md)
 
 1. API 키는 `.env.local` 에만 — 코드·문서·커밋 금지, 서버 라우트 경유.

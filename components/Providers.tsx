@@ -10,7 +10,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     <RegionProvider>
       <div className="min-h-screen bg-paper text-ink font-sans">
         <Header />
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-24 sm:pb-10">
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-28 sm:pb-14">
           {children}
           <Disclaimer />
         </main>

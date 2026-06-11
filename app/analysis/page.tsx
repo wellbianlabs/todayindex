@@ -12,21 +12,21 @@ export default function AnalysisPage() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
       <section className="rounded-xl p-4 sm:p-5 bg-surface border border-hairline card-enter">
         <Eyebrow>EVIDENCE · A2</Eyebrow>
-        <h3 className="text-sm font-bold mb-1">장마·강수 시 매출 상승 품목</h3>
+        <h3 className="font-display text-base font-bold tracking-tight mb-1">장마·강수 시 매출 상승 품목</h3>
         <p className="text-[11px] mb-3 text-slate">유통사 발표·보도 수치(%) — 카드 데이터 검증 전 초기 가설.</p>
         <RainUpliftChart />
       </section>
 
       <section className="rounded-xl p-4 sm:p-5 bg-surface border border-hairline card-enter" style={{ animationDelay: '80ms' }}>
         <Eyebrow>MODEL · NONLINEAR</Eyebrow>
-        <h3 className="text-sm font-bold mb-1">기온 × 수요 — 역U자 구조</h3>
+        <h3 className="font-display text-base font-bold tracking-tight mb-1">기온 × 수요 — 역U자 구조</h3>
         <p className="text-[11px] mb-3 text-slate">폭염 임계(31°C) 초과 시 외출 억제로 수혜 품목도 하락.</p>
         <HeatCurveChart />
       </section>
 
       <section className="rounded-xl p-4 sm:p-5 lg:col-span-2 bg-surface border border-hairline card-enter" style={{ animationDelay: '160ms' }}>
         <Eyebrow>ARCHITECTURE</Eyebrow>
-        <h3 className="text-sm font-bold mb-3">지수 유형 분류 — 57종</h3>
+        <h3 className="font-display text-base font-bold tracking-tight mb-3">지수 유형 분류 — 57종</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[12px] leading-relaxed">
           {TYPE_GROUPS.map((g) => (
             <div key={g.title} className="pl-3" style={{ borderLeft: `2px solid ${TOKENS[g.token]}` }}>

@@ -17,10 +17,11 @@ export default function Header() {
       className="sticky top-0 z-20"
       style={{ background: 'rgba(244,247,249,0.92)', backdropFilter: 'blur(8px)', borderBottom: `1px solid ${TOKENS.hairline}` }}
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-3">
-        <Link href="/" className="flex items-baseline gap-2 min-w-0">
-          <span className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
-          <span className="hidden sm:inline text-[10px] tracking-wide font-mono text-slate">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+        <Link href="/" className="flex items-baseline gap-2.5 min-w-0">
+          {/* 워드마크 — 세리프 디스플레이 */}
+          <span className="font-display text-xl font-black tracking-tight">{BRAND.name}</span>
+          <span className="hidden sm:inline text-[9px] font-mono text-slate" style={{ letterSpacing: 2 }}>
             {BRAND.wordmarkCaption}
           </span>
         </Link>

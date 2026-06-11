@@ -14,30 +14,31 @@ export default function IndexCard({ ix, delay = 0 }: { ix: IndexScore; delay?: n
 
   return (
     <div
-      className="group rounded-xl p-3.5 bg-surface border border-hairline card-enter transition-[border-color,transform] duration-200 hover:border-[var(--g)] hover:-translate-y-px"
+      className="group rounded-xl p-4 bg-surface border border-hairline card-enter transition-[border-color,transform] duration-200 hover:border-[var(--g)] hover:-translate-y-px"
       style={{ '--g': g.color, animationDelay: `${delay}ms` } as React.CSSProperties}
     >
-      <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-paper border border-hairline text-ink group-hover:text-[var(--g)] transition-colors duration-200">
-          {Icon ? <Icon size={17} color="currentColor" strokeWidth={1.75} /> : null}
+      <div className="flex items-center gap-3.5">
+        <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-paper border border-hairline text-ink group-hover:text-[var(--g)] transition-colors duration-200">
+          {Icon ? <Icon size={18} color="currentColor" strokeWidth={1.75} /> : null}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-[13px] font-bold truncate">{ix.name}</span>
+            <span className="text-sm font-bold truncate tracking-tight">{ix.name}</span>
             <VerifyBadge verify={ix.verify} />
           </div>
-          <div className="text-[11px] truncate text-slate">{ix.basis}</div>
+          <div className="text-[11px] truncate text-slate mt-0.5">{ix.basis}</div>
         </div>
         <div className="text-right shrink-0">
-          <span className="text-2xl font-bold leading-none font-mono" style={{ color: g.color }}>
+          {/* 점수 — 세리프 디스플레이 (계기 숫자판) */}
+          <span className="font-display font-black text-[26px] leading-none" style={{ color: g.color, fontVariantNumeric: 'tabular-nums' }}>
             {ix.score}
           </span>
-          <div className="text-[10px] font-bold font-mono" style={{ color: g.color }}>
+          <div className="text-[9px] font-bold font-mono tracking-widest mt-0.5" style={{ color: g.color }}>
             {g.label}
           </div>
         </div>
       </div>
-      <div className="mt-2.5">
+      <div className="mt-3">
         <TickScale score={ix.score} color={g.color} />
       </div>
       {/* 건강 시그널 지수 면책 — 절대 규칙(CLAUDE.md §4-b): 제거 금지 */}

@@ -6,6 +6,7 @@
   /* 폰트 변수는 layout.tsx 의 CDN 링크가 정의하는 실제 패밀리로 채워진다 */
   --font-sans: 'Pretendard';
   --font-mono: 'IBM Plex Mono';
+  --font-display: 'Noto Serif KR';
 }
 
 html,
@@ -72,46 +73,6 @@ body {
   animation: tick-pop 0.3s ease-out 0.45s both;
 }
 
-/* 날씨 장면: 구름 드리프트 / 태양 맥동 / 폭염 열기 */
-@keyframes cloud-drift {
-  from {
-    transform: translateX(-30vw);
-  }
-  to {
-    transform: translateX(115vw);
-  }
-}
-.anim-cloud {
-  left: 0;
-  animation: cloud-drift linear infinite;
-}
-@keyframes sun-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.07);
-    opacity: 1;
-  }
-}
-.anim-sun {
-  animation: sun-pulse 4.5s ease-in-out infinite;
-}
-@keyframes heat-haze {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.anim-heat {
-  animation: heat-haze 3.2s ease-in-out infinite;
-}
-
 /* 키보드 포커스 가시화 (접근성 바닥선) */
 :focus-visible {
   outline: 2px solid #1d5bd6;
@@ -122,11 +83,5 @@ body {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-  /* 무한 루프 장면 애니메이션은 완전 정지 (0.01ms 무한 반복 방지) */
-  .anim-cloud,
-  .anim-sun,
-  .anim-heat {
-    animation: none !important;
   }
 }
