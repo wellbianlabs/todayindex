@@ -4,14 +4,14 @@
 // 산정 방법론(3단계·검증 등급·변수 사전) / 유형 분류.
 // 모든 외부 수치는 보도 기반 초기 가설로 표기 — "실데이터 기반" 표현 금지 (CLAUDE.md §3).
 import { useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, LineChart, Line, CartesianGrid } from 'recharts';
+import { ArrowDownRight, ArrowUpRight, Flower2, Sun, Leaf, Snowflake, type LucideIcon } from 'lucide-react';
 import { TOKENS } from '@/config/tokens';
 import { useWeather } from '@/lib/weather/client';
-import { computeIndices, type IndexScore } from '@/lib/indices/formulas';
+import { computeIndices, type IndexScore, type WeatherInput as WInput } from '@/lib/indices/formulas';
 import { grade, VERIFY } from '@/lib/indices/grade';
 import { CATS, CAT_TINT, INDEX_ICONS } from '@/lib/indices/catalog';
-import { COLD_UPLIFT, TRUST_RANK, PAIRS, EVOLUTION, TYPE_GROUPS } from '@/lib/indices/evidence';
+import { COLD_UPLIFT, TRUST_RANK, PAIRS, EVOLUTION, TYPE_GROUPS, SEASONS, CASE_STUDY } from '@/lib/indices/evidence';
 import { FIELD_SOURCE, FIELD_LABELS } from '@/lib/weather/fieldSource';
 import type { WeatherInput } from '@/lib/indices/formulas';
 import Eyebrow from '@/components/Eyebrow';
@@ -19,6 +19,24 @@ import RainUpliftChart from '@/components/charts/RainUpliftChart';
 import HeatCurveChart from '@/components/charts/HeatCurveChart';
 
 const GRADE_ORDER = ['폭발', '좋음', '보통', '아쉬움', '포기'] as const;
+
+const SEASON_ICON: Record<string, LucideIcon> = { spring: Flower2, summer: Sun, autumn: Leaf, winter: Snowflake };
+
+// B사 사례 시뮬레이션 베이스 — 기온 28°C 고정 여름 조건 (지역과 무관, 결정적)
+const CASE_BASE: WInput = {
+  rainProb: 0, rainTmrw: 0, rainMm: 0, temp: 28, humid: 65, pm: 20,
+  wind: 2.5, cloud: 40, uv: 7, tempDiff: 7, nightTemp: 23, pollen: 10, snow: 0,
+};
+
+/** 강수확률 0→100% 변화에 따른 아이스크림지수 — 실제 산식(formulas.ts) 그대로 계산 */
+function icecreamRainCurve(): { rainProb: number; score: number }[] {
+  return Array.from({ length: 11 }, (_, i) => {
+    const rp = i * 10;
+    const w: WInput = { ...CASE_BASE, rainProb: rp, rainMm: rp >= 70 ? 8 : rp >= 40 ? 2 : 0, cloud: 40 + rp * 0.5 };
+    const score = computeIndices(w).find((x) => x.id === 'icecream')!.score;
+    return { rainProb: rp, score };
+  });
+}
 
 function Section({ eyebrow, title, desc, children, className = '' }: {
   eyebrow: string; title: string; desc?: string; children: React.ReactNode; className?: string;
@@ -186,6 +204,37 @@ export default function AnalysisContent() {
         </div>
       </Section>
 
+      {/* 사례 연구 — B사 (익명) */}
+      <Section eyebrow={CASE_STUDY.eyebrow} title={CASE_STUDY.title} desc={CASE_STUDY.intro}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <div className="space-y-2.5">
+            {CASE_STUDY.bullets.map((b) => (
+              <div key={b.k} className="rounded-xl border border-hairline px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-extrabold px-2 py-0.5 rounded-full shrink-0" style={{ background: '#EEF0FB', color: TOKENS.primary }}>
+                    {b.k}
+                  </span>
+                  <span className="text-[11px] font-semibold text-slate ml-auto shrink-0">{b.src}</span>
+                </div>
+                <p className="text-[13px] font-medium leading-relaxed mt-1.5">{b.v}</p>
+              </div>
+            ))}
+          </div>
+          <div>
+            <ResponsiveContainer width="100%" height={228}>
+              <LineChart data={icecreamRainCurve()} margin={{ top: 8, right: 14, left: -12 }}>
+                <CartesianGrid stroke={TOKENS.hairline} strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="rainProb" unit="%" tick={{ fontSize: 11, fontWeight: 600, fill: TOKENS.slate }} stroke="transparent" />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fontWeight: 600, fill: TOKENS.slate }} stroke="transparent" />
+                <Tooltip formatter={(v: number) => [`${v}점`, '아이스크림지수']} labelFormatter={(l) => `강수확률 ${l}%`} />
+                <Line type="monotone" dataKey="score" stroke={TOKENS.rain} strokeWidth={2.5} dot={{ r: 3, fill: TOKENS.rain, strokeWidth: 0 }} activeDot={{ r: 4.5 }} />
+              </LineChart>
+            </ResponsiveContainer>
+            <p className="text-[11px] font-medium text-slate mt-1.5">{CASE_STUDY.caption}</p>
+          </div>
+        </div>
+      </Section>
+
       {/* 근거 데이터 차트 2×2 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Section eyebrow="EVIDENCE · A2" title="장마·강수 시 매출 상승 품목" desc="유통사 발표·보도 수치(%) — 카드 데이터 검증 전 초기 가설.">
@@ -230,6 +279,44 @@ export default function AnalysisContent() {
           </div>
         </Section>
       </div>
+
+      {/* 계절별 분석 보고서 */}
+      <Section
+        eyebrow="SEASONAL REPORT"
+        title="계절별 분석 보고서"
+        desc="계절마다 수요를 움직이는 기상 동인이 다릅니다 — 시즌별 핵심 동인과 대표 지수, 근거 요약."
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {SEASONS.map((s) => {
+            const Icon = SEASON_ICON[s.key];
+            return (
+              <div key={s.key} className="rounded-2xl border border-hairline p-4 flex flex-col">
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <span className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ background: s.bg, color: s.color }}>
+                    {Icon ? <Icon size={17} strokeWidth={2} /> : null}
+                  </span>
+                  <div>
+                    <div className="text-[15px] font-extrabold tracking-tight leading-none">{s.name}</div>
+                    <div className="text-[11px] font-bold text-slate mt-1">{s.period}</div>
+                  </div>
+                </div>
+                <div className="text-xs font-bold mb-2" style={{ color: s.color }}>{s.driver}</div>
+                <div className="flex flex-wrap gap-1 mb-3">
+                  {s.indices.map((name) => (
+                    <span key={name} className="text-[11px] font-semibold px-2 py-0.5 rounded-full" style={{ background: s.bg, color: s.color }}>
+                      {name}
+                    </span>
+                  ))}
+                </div>
+                <p className="text-xs font-medium leading-relaxed text-slate mt-auto pt-2 border-t border-hairline">
+                  {s.evidence}
+                  <span className="block text-[10px] font-semibold mt-1 opacity-80">{s.source}</span>
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </Section>
 
       {/* 산정 방법론 */}
       <Section
