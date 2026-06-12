@@ -31,6 +31,23 @@ export const FIELD_SOURCE: Record<keyof WeatherInput, FieldKind> = {
   pm: 'forecast',
 };
 
+/** 입력 변수 한국어 라벨 — 분석 페이지 변수 사전 등 UI 표기용 */
+export const FIELD_LABELS: Record<keyof WeatherInput, string> = {
+  rainProb: '강수확률',
+  rainTmrw: '내일 강수확률',
+  rainMm: '강수량',
+  temp: '기온',
+  humid: '습도',
+  pm: '미세먼지(PM2.5)',
+  wind: '풍속',
+  cloud: '운량',
+  uv: '자외선',
+  tempDiff: '일교차',
+  nightTemp: '야간 최저기온',
+  pollen: '꽃가루',
+  snow: '적설',
+};
+
 export const OFFICIAL_FIELDS = (Object.keys(FIELD_SOURCE) as (keyof WeatherInput)[]).filter(
   (k) => FIELD_SOURCE[k] === 'official',
 );

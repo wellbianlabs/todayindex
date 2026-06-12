@@ -18,6 +18,35 @@ export const HEAT_CURVE: { temp: number; demand: number }[] = Array.from({ lengt
   return { temp: t, demand: Math.max(5, Math.min(100, (t - 10) * 6 - p)) };
 });
 
+/** A5. 한파 급등 품목 (%) — 이마트24 주간 보도(2025.10). 겨울 대칭 지수 설계 근거. */
+export const COLD_UPLIFT: { name: string; v: number }[] = [
+  { name: '핫팩', v: 600 },
+  { name: '패션잡화(스타킹·머플러)', v: 77 },
+  { name: '즉석커피(HOT)', v: 34 },
+];
+
+/** A6. 검증 강도 순위 — 근거가 강한 지수 순. 런칭 마케팅·첫 B2B 영업 전개 순서. */
+export const TRUST_RANK: { rank: number; name: string; range: string; basis: string }[] = [
+  { rank: 1, name: '파전지수', range: '+339~452%', basis: '배달 부침재료 — GS25 발표 보도' },
+  { rank: 2, name: '우산지수', range: '+161~309%', basis: '편의점 매장·배달 — 보도 수치' },
+  { rank: 3, name: '제습지수', range: '+238~550%', basis: '가전 유통 — 전자랜드·홈플러스 보도' },
+  { rank: 4, name: '막걸리 페어', range: '공식 운영', basis: 'CU 장마 프로모션 정규 품목 — BGF 발표' },
+];
+
+/** 역상관 페어 3쌍 — "수요는 사라지지 않고 이동한다" 핵심 서사. [야외측, 실내측] */
+export const PAIRS: { outdoor: string; indoor: string; story: string }[] = [
+  { outdoor: 'golf', indoor: 'screengolf', story: '비가 오면 필드 수요가 스크린으로 이동합니다' },
+  { outdoor: 'market', indoor: 'mall', story: '악천후에 노출 상권 유동이 실내 몰로 이동합니다' },
+  { outdoor: 'cvs', indoor: 'delivery', story: '내점이 줄면 그만큼 배달 주문이 늘어납니다' },
+];
+
+/** 산정 방법론 3단계 진화 구조 (00-CONCEPT §3) */
+export const EVOLUTION: { step: string; title: string; body: string; state: '현재' | '예정' }[] = [
+  { step: 'STEP 1', title: '기상 변수 합성 모델', body: '기온·습도·강수·풍속 등 13개 변수를 업종별 가중 합성해 0~100점을 산출합니다.', state: '현재' },
+  { step: 'STEP 2', title: '실소비 데이터 보정', body: '카드 매출·배달 주문 데이터와의 상관을 회귀 분석해 가중치를 재추정합니다.', state: '예정' },
+  { step: 'STEP 3', title: '체크인 피드백 학습', body: '사용자 원탭 피드백("오늘 했어요")으로 지수를 지속 보정합니다.', state: '예정' },
+];
+
 /** 지수 유형 분류 — 분석 탭 "유형 분류 57종" 섹션 */
 export const TYPE_GROUPS: { title: string; token: 'rain' | 'green' | 'heat' | 'slate'; items: string }[] = [
   { title: '실황형 · 당일 발동', token: 'rain', items: '우산 · 배달 · 파전 · 치맥 · 야구관람 · 택시대란' },
