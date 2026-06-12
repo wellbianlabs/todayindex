@@ -14,14 +14,14 @@ import type { WeatherInput } from '@/lib/indices/formulas';
 export type FieldKind = 'official' | 'forecast';
 
 export const FIELD_SOURCE: Record<keyof WeatherInput, FieldKind> = {
-  // 기상청 실시간 관측 (공식 지표)
+  // 기상청 초단기실황 관측 (공식 지표) — T1H/REH/WSD/RN1
   temp: 'official',
   humid: 'official',
   wind: 'official',
   rainMm: 'official',
-  cloud: 'official',
-  snow: 'official',
-  // 케이웨더 예보 (전망 지표)
+  // 케이웨더 예보 (전망 지표) — 실황 API 에 없는 운량·적설 포함
+  cloud: 'forecast',
+  snow: 'forecast',
   rainProb: 'forecast',
   rainTmrw: 'forecast',
   nightTemp: 'forecast',

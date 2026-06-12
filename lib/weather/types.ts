@@ -16,8 +16,12 @@ export interface WeatherSource {
 
 /** 클라이언트로 내려가는 날씨 번들. */
 export interface WeatherBundle {
+  /** 동 코드 (lib/regions/dong.ts) */
+  regionCode: string;
   regionName: string;
   input: WeatherInput;
+  /** 기상청 공식 체감온도 (산식: lib/weather/feelsLike.ts) */
+  feelsLike: number;
   source: WeatherSource;
   /** 기상청 실시간 관측 시각 (ISO). 목업이면 null. */
   observedAt: string | null;

@@ -9,8 +9,9 @@ import { useWeather } from '@/lib/weather/client';
 import { TABS } from './nav';
 
 export default function Header() {
-  const { regionName, regions, setRegion } = useWeather();
+  const { regionCode, dongs, setRegion } = useWeather();
   const pathname = usePathname();
+  const sidos = Array.from(new Set(dongs.map((d) => d.sido)));
 
   return (
     <header
@@ -54,13 +55,21 @@ export default function Header() {
 
         <div className="ml-auto sm:ml-0 relative">
           <select
-            value={regionName}
+            value={regionCode}
             onChange={(e) => setRegion(e.target.value)}
-            aria-label="지역 선택"
-            className="appearance-none text-sm font-bold pl-3.5 pr-8 py-2 rounded-full bg-white border border-hairline shadow-card"
+            aria-label="지역 선택 (동 단위)"
+            className="appearance-none text-sm font-bold pl-3.5 pr-8 py-2 rounded-full bg-white border border-hairline shadow-card max-w-[180px] sm:max-w-[230px] truncate"
           >
-            {regions.map((r) => (
-              <option key={r}>{r}</option>
+            {sidos.map((sido) => (
+              <optgroup key={sido} label={sido}>
+                {dongs
+                  .filter((d) => d.sido === sido)
+                  .map((d) => (
+                    <option key={d.code} value={d.code}>
+                      {d.name.replace(`${sido} `, '')}
+                    </option>
+                  ))}
+              </optgroup>
             ))}
           </select>
           <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate" />

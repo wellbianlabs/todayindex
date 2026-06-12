@@ -1,33 +1,34 @@
 'use client';
-// 지역 선택 + 날씨 번들 컨텍스트 (클라이언트).
-// 초기값은 목업으로 즉시 렌더하고, /api/weather 응답으로 출처(source)를 갱신한다.
-// 루트 레이아웃에 마운트되므로 라우트 전환(/, /analysis, /trigger) 사이에 지역 상태가 유지된다.
+// 지역(동 단위) 선택 + 날씨 번들 컨텍스트 (클라이언트).
+// 초기값은 목업으로 즉시 렌더하고, /api/weather 응답으로 실데이터·출처를 갱신한다.
+// 루트 레이아웃에 마운트되므로 라우트 전환 사이에 지역 상태가 유지된다.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { mockBundle } from './mockBundle';
-import { DEFAULT_REGION, REGION_NAMES } from '@/lib/mock/regions';
+import { DONGS, DEFAULT_DONG_CODE, findDong, type Dong } from '@/lib/regions/dong';
 import type { WeatherBundle } from './types';
 
 interface WeatherContextValue {
+  regionCode: string;
   regionName: string;
-  regions: string[];
+  dongs: Dong[];
   bundle: WeatherBundle;
   loading: boolean;
-  setRegion: (name: string) => void;
+  setRegion: (code: string) => void;
 }
 
 const WeatherContext = createContext<WeatherContextValue | null>(null);
 
 export function RegionProvider({ children }: { children: React.ReactNode }) {
-  const [regionName, setRegionName] = useState(DEFAULT_REGION);
-  const [bundle, setBundle] = useState<WeatherBundle>(() => mockBundle(DEFAULT_REGION));
+  const [regionCode, setRegionCode] = useState(DEFAULT_DONG_CODE);
+  const [bundle, setBundle] = useState<WeatherBundle>(() => mockBundle(DEFAULT_DONG_CODE));
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    // 즉시 목업으로 갱신(빈 화면 방지) 후 서버 응답으로 출처 확정
-    setBundle(mockBundle(regionName));
-    fetch(`/api/weather?region=${encodeURIComponent(regionName)}`)
+    // 즉시 목업으로 갱신(빈 화면 방지) 후 서버 응답으로 실데이터 확정
+    setBundle(mockBundle(regionCode));
+    fetch(`/api/weather?region=${encodeURIComponent(regionCode)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((data: WeatherBundle) => {
         if (!cancelled) setBundle(data);
@@ -41,13 +42,20 @@ export function RegionProvider({ children }: { children: React.ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [regionName]);
+  }, [regionCode]);
 
-  const setRegion = useCallback((name: string) => setRegionName(name), []);
+  const setRegion = useCallback((code: string) => setRegionCode(code), []);
 
   const value = useMemo<WeatherContextValue>(
-    () => ({ regionName, regions: REGION_NAMES, bundle, loading, setRegion }),
-    [regionName, bundle, loading, setRegion],
+    () => ({
+      regionCode,
+      regionName: findDong(regionCode)?.name ?? regionCode,
+      dongs: DONGS,
+      bundle,
+      loading,
+      setRegion,
+    }),
+    [regionCode, bundle, loading, setRegion],
   );
 
   return <WeatherContext.Provider value={value}>{children}</WeatherContext.Provider>;

@@ -42,9 +42,9 @@ export default function HomePage() {
     <>
       <HeroSection regionName={regionName} top={top} condition={condition} onSeeAll={scrollToAll} />
 
-      {/* 관측값 스트립 */}
+      {/* 관측값 스트립 — 체감온도(기상청 공식 산식) 포함 */}
       <div className="mb-8 -mt-2">
-        <ObservationChips input={bundle.input} />
+        <ObservationChips input={bundle.input} feels={bundle.feelsLike} />
       </div>
 
       <TopIndexSection indices={all} asOf={asOf} />

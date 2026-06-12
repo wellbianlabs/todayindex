@@ -81,6 +81,9 @@ export default function SiteFooter() {
                   {label}
                 </Link>
               ))}
+              <Link href="/biz" className="text-white/60 hover:text-white text-[13px] font-semibold transition-colors">
+                비즈니스(관리자)
+              </Link>
             </nav>
             <span className="ml-auto text-white/40 text-xs font-medium">
               © 2026 {BRAND.org} / {BRAND.forecastPartner} (안)
