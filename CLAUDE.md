@@ -2,6 +2,8 @@
 
 이 문서는 Claude Code가 본 프로젝트에서 작업할 때 항상 따라야 하는 지침이다.
 
+> **이어받는 세션은 [`docs/handoff/`](docs/handoff/README.md)를 먼저 읽을 것.** 현재 상태·아키텍처·백엔드 스키마·환경변수·계정 이전 절차가 모두 정리돼 있다. 다음 작업은 [`docs/handoff/00-STATUS.md`](docs/handoff/00-STATUS.md)의 '다음 작업' 절 기준.
+
 ## 프로젝트 개요
 
 날씨 데이터를 생활·소비 언어로 번역한 **57종 생활지수**를 동 단위로 제공하는 웹 서비스.
@@ -13,8 +15,8 @@ B2C는 무료 쇼케이스(인용 표준화·체크인 데이터 수집), 수익
 - Next.js 14+ (App Router) + TypeScript strict
 - Tailwind CSS (커스텀 토큰은 03-DESIGN-SYSTEM.md 기준)
 - 차트: recharts / 아이콘: lucide-react
-- 배포: Vercel / 저장소: GitHub `wellbianlabs` org
-- DB(2단계): PostgreSQL on Railway (체크인·트리거 로그)
+- 배포: Vercel(팀 aroundz, todayindex.vercel.app) / 저장소: GitHub `aroundz-io/todayindex`
+- DB·인증: **Supabase**(서울 리전, profiles·campaigns·trigger_logs + RLS + Auth) — Railway 대신 채택
 - 개발 환경: Windows/PowerShell — 셸 명령 예시는 PowerShell 호환으로 작성할 것
 
 ## 절대 규칙 (위반 금지)
@@ -26,12 +28,13 @@ B2C는 무료 쇼케이스(인용 표준화·체크인 데이터 수집), 수익
 5. **헤징·보험·금융상품 안내를 일반 사용자 화면에 노출하지 않는다.** 관련 기능은 추후 별도 B2B 라우트(`/biz`)로만 구현한다.
 6. 미확정 수치(관측 지점 수, 예보 해상도 등 KWeather 사양)는 하드코딩하지 말고 `[확인 필요]` placeholder 상수로 분리한다.
 
-## 데이터 소스
+## 데이터 소스 (구현 완료 — 키 주입 시 활성)
 
-- 1차: KWeather Premium API (서버 라우트 경유, 키는 env)
-- 폴백/검증: 기상청 공공데이터 API (`KMA_API_KEY` env)
-- 이중 소스 원칙: 두 소스 괴리가 임계 초과 시 트리거 자동 발동을 보류하는 로직을 2단계에서 구현
-- 1단계(MVP)는 목업 데이터(`lib/mock/regions.ts`)로 시작 — prototype-v0.5.jsx의 REGIONS를 이전
+- **예보 지표 = 케이웨더 Air365 OpenAPI** (`lib/adapters/kweather.ts`, `KWEATHER_API_KEY`)
+- **공식 실시간 지표 = 기상청 초단기실황** (`lib/adapters/kma.ts`, `KMA_API_KEY`)
+- 체감온도 = 기상청 공식 산식 (`lib/weather/feelsLike.ts`)
+- 필드별 출처 분류 단일 진실원: `lib/weather/fieldSource.ts`. 키 없으면 부류별 목업 폴백, `source`에 정직 표기.
+- 자세히: [`docs/handoff/02-DATA-SOURCES.md`](docs/handoff/02-DATA-SOURCES.md)
 
 ## 디렉토리 구조 (권장)
 
@@ -51,11 +54,12 @@ config/
   brand.ts  tokens.ts   # 03-DESIGN-SYSTEM.md 토큰
 ```
 
-## 작업 순서 (로드맵 — 04-ARCHITECTURE.md 상세)
+## 작업 순서 (로드맵)
 
-Phase 1: 프로토타입 이전(목업 데이터, 3개 화면, 모바일 반응형 완성) → Vercel 배포
-Phase 2: KWeather API 실연동(서버 라우트) + 기상청 폴백 + 지역 검색(동 단위)
-Phase 3: 체크인(피드백 수집) + 트리거 로그 DB + B2B 대시보드 분리
+- Phase 1 ✅ 프로토타입 이전·3개 화면·디자인 완성 → Vercel 배포
+- Phase 2 ✅ 케이웨더/기상청 어댑터 실구현 + 동 단위 + 체감온도 (키 주입 시 활성)
+- Phase 3 ✅ 관리자 콘솔(/biz)·캠페인·트리거 평가·광고 매칭 (Supabase)
+- 남은 작업·우선순위: [`docs/handoff/00-STATUS.md`](docs/handoff/00-STATUS.md)
 
 ## 커밋·품질 규칙
 
