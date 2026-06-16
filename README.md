@@ -14,12 +14,16 @@ Next.js 14 (App Router) · TypeScript strict · Tailwind CSS · recharts · luci
 
 | 부류 | 출처 | 비고 |
 |---|---|---|
-| **예보 지표** (강수확률·내일강수·야간기온·일교차·UV·꽃가루·PM) | **케이웨더(KWeather)** | `lib/adapters/kweather.ts` |
-| **공식 실시간 지표** (기온·습도·풍속·강수량·운량·적설) | **기상청(KMA) 실시간** | `lib/adapters/kma.ts` |
+| **예보 지표** (강수확률·내일강수·야간기온·일교차·UV·PM·운량·적설) | **케이웨더(KWeather) Air365 OpenAPI** | `lib/adapters/kweather.ts` |
+| **공식 실시간 지표** (기온·습도·풍속·강수량) | **기상청(KMA) 초단기실황** | `lib/adapters/kma.ts` |
+| **체감온도** | 기상청 공식 산식(여름 습구·겨울 풍속냉각) | `lib/weather/feelsLike.ts` |
 
 필드별 출처 분류의 단일 진실원은 [`lib/weather/fieldSource.ts`](lib/weather/fieldSource.ts).
 모든 외부 API 호출은 서버 라우트 [`app/api/weather/route.ts`](app/api/weather/route.ts)를 경유하며,
-키는 `.env.local` 에만 둔다(클라이언트 번들 노출 금지). Phase 1 은 키가 없으면 목업으로 폴백한다.
+키는 `.env.local`/Vercel 환경변수에만 둔다(클라이언트 번들 노출 금지). 키가 없으면 부류별로 목업 폴백한다.
+
+**케이웨더 연동:** GIS `l015`(위경도→행정동코드) → `kw-3d24h1`(일별예보) + `kw-dust-r1`(미세먼지) + `kw-fct-idx-uv1`(자외선).
+`KWEATHER_API_KEY`만 설정하면 활성화(베이스 URL 기본값 내장). **기상청 연동:** `KMA_API_KEY`(공공데이터포털) 설정 시 초단기실황 자동 호출.
 
 ## 실행
 
